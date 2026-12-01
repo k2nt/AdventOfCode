@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# != 1 || $1 != *.cpp ]]; then
+    printf 'Usage: %s <solution.cpp>\n' "$0" >&2
+    exit 2
+fi
+
+source_file=$1
+[[ $source_file = /* ]] || source_file=./$source_file
+if [[ ! -f $source_file ]]; then
+    printf 'Solution not found: %s\n' "$source_file" >&2
+    exit 1
+fi
+
+compiler=${CXX:-g++}
+if [[ -z ${CXX:-} ]]; then
+    # On macOS, the unversioned g++ may be an alias for Clang.
+    if ! command -v g++ >/dev/null || [[ $(g++ --version) = *clang* ]]; then
+        IFS=: read -r -a path_dirs <<< "$PATH"
+        for dir in "${path_dirs[@]}"; do
+            for candidate in "${dir:-.}"/g++-[0-9]*; do
+                if [[ -f $candidate && -x $candidate ]]; then
+                    compiler=$candidate
+                    break 2
+                fi
+            done
+        done
+    fi
+fi
+
+exec "$compiler" -std=c++20 -O2 "$source_file" -o "${source_file%.cpp}.bin"
