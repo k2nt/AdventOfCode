@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -lt 1 || $# -gt 2 || $1 != *.cpp ]]; then
+    printf 'Usage: %s <solution.cpp> [input.inp]\n' "$0" >&2
+    exit 2
+fi
+
+source_file=$1
+[[ $source_file = /* ]] || source_file=./$source_file
+binary=${source_file%.cpp}.bin
+script_dir=$(dirname -- "${BASH_SOURCE[0]}")
+
+"$script_dir/build" "$source_file" < /dev/null
+
+if [[ $# = 2 ]]; then
+    exec "$binary" < "$2"
+else
+    exec "$binary"
+fi
