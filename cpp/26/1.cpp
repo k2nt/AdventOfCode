@@ -147,9 +147,9 @@ int main()
         idList.push_back(curId);
     }
 
-    std::cout << frequencyCountThenSort(idList) << "\n";
-    std::cout << frequencyBucketMostFrequent(idList) << "\n";
-    std::cout << frequencyBucketLeastFrequent(idList) << "\n";
+    // std::cout << frequencyCountThenSort(idList) << "\n";
+    std::cout << "1A: " << frequencyBucketMostFrequent(idList) << "\n";
+    std::cout << "1B: " << frequencyBucketLeastFrequent(idList) << "\n";
 
     return 0;
 }
