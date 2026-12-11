@@ -1,24 +1,25 @@
 #include <iostream>
 #include <unordered_map>
 #include <string>
+#include <array>
 
 // Red (r) -> Orange (o) -> Yellow (y) -> Green (g) -> Blue (b) -> Violet (v)
 // 0          1             2             3            4           5
 
-int getDistance(std::string& program)
-{
-    constexpr int NUM_COLORS = 6;
+constexpr int NUM_COLORS = 6;
 
+std::unordered_map<char, int> colorToPos = {
+    {'r', 0},
+    {'o', 1},
+    {'y', 2},
+    {'g', 3},
+    {'b', 4},
+    {'v', 5}};
+
+int GetDistance(std::string& program)
+{
     // Starts at Red
     int curPos = 0; 
-
-    std::unordered_map<char, int> colorToPos = {
-        {'r', 0},
-        {'o', 1},
-        {'y', 2},
-        {'g', 3},
-        {'b', 4},
-        {'v', 5}};
     
     int distance = 0;
     for (char next : program)
@@ -40,34 +41,54 @@ int getDistance(std::string& program)
     return distance;
 }
 
-int getMaxDistance(std::string& program)
+int GetMaxDistance(std::string& program)
 {
-    std::unordered_map<char, int> freq = {
-        {'r', 0},
-        {'o', 0},
-        {'y', 0},
-        {'g', 0},
-        {'b', 0},
-        {'v', 0}};
+    std::array<int, NUM_COLORS> freq = {};
 
     for (char c : program)
     {
-        freq[c]++;
+        freq[colorToPos[c]]++;
     }
 
-    // Start at Red
+    // Start at Red.
+    freq[0]++;
     int curPos = 0;
-
     int distance = 0;
 
+    while (true)
+    {
+        distance += (freq[curPos] - 1) * NUM_COLORS;
+        freq[curPos] = 0;
 
+        int d = NUM_COLORS - 1;
+
+        while (d > 0 && freq[(curPos + d) % NUM_COLORS] == 0)
+        {
+            d--;
+        }
+
+        if (d == 0)
+        {
+            break;
+        }
+
+        distance += d;
+        curPos = (curPos + d) % NUM_COLORS;
+    }
+
+    return distance;
 }
 
 int main()
 {
     std::string program;
     std::cin >> program;
-    std::cout << getDistance(program) << "\n";
-    std::cout << getMaxDistance(program) << "\n";
+    
+    // 2A
+    std::cout << GetDistance(program) << "\n";
+
+    // 2B
+    std::cout << GetMaxDistance(program) << "\n";
+
     return 0;
 }
