@@ -195,6 +195,6 @@ int main()
         }
     }
 
-    std::cout << std::format("6A BFS: {}", FindCentroidIndexBfs(edges)) << "\n";
-    std::cout << std::format("6A Diagonal Walk: {}", FindCentroidIndexDiagonalWalk(edges)) << "\n";
+    std::cout << std::format("6A BFS O(N): {}", FindCentroidIndexBfs(edges)) << "\n";
+    std::cout << std::format("6A Diagonal Walk O(sqrt(N)): {}", FindCentroidIndexDiagonalWalk(edges)) << "\n";
 }
